@@ -1,0 +1,58 @@
+services:
+
+  common: &common
+    pull_policy: never
+    build: &build
+      context: .
+      dockerfile: ./include/base.dockerfile
+
+    volumes: &volumes
+
+      # Nvidia drivers on Windows
+      - /usr/lib/wsl:/usr/lib/wsl
+
+    # Docker "--gpus all"
+    deploy: &deploy
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              capabilities: [gpu]
+              count: all
+
+    # Podman "--gpus all"
+    devices: &devices
+      - nvidia.com/gpu=all
+
+# ---------------------------------------------------------------------------- #
+
+  glinfo:
+    image: glinfo:local
+    build:
+      dockerfile: ./images/glinfo.dockerfile
+    <<: *common
+
+  pyaket:
+    image: pyaket:local
+    build:
+      dockerfile: ./images/pyaket.dockerfile
+
+  shaderflow:
+    image: shaderflow:local
+    build:
+      dockerfile: ./images/shaderflow.dockerfile
+    <<: *common
+
+  depthflow:
+    image: depthflow:local
+    build:
+      dockerfile: ./images/depthflow.dockerfile
+    ports:
+      - "7860:7860"
+      - "8000:8000"
+    expose:
+      - "7860"
+      - "8000"
+    <<: *common
+
+# ---------------------------------------------------------------------------- #
