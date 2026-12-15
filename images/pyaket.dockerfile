@@ -42,15 +42,15 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     uv venv
 
 # Rust toolchain and common targets
-RUN --mount=type=cache,target=/root/.cache/uv \
-    uv pip install rustbin
-RUN uv run rustup set profile minimal
-RUN uv run rustup default stable
-RUN uv run rustup target add aarch64-apple-darwin
-RUN uv run rustup target add aarch64-unknown-linux-gnu
-RUN uv run rustup target add x86_64-apple-darwin
-RUN uv run rustup target add x86_64-pc-windows-gnu
-RUN uv run rustup target add x86_64-unknown-linux-gnu
+# Fixme: RUN --mount=type=cache,target=/root/.cache/uv \
+#     uv pip install rustbin
+RUN rustup set profile minimal
+RUN rustup default stable
+RUN rustup target add aarch64-apple-darwin
+RUN rustup target add aarch64-unknown-linux-gnu
+RUN rustup target add x86_64-apple-darwin
+RUN rustup target add x86_64-pc-windows-gnu
+RUN rustup target add x86_64-unknown-linux-gnu
 
 # Install mingw for windows builds
 RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
